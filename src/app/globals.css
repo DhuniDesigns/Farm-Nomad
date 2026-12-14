@@ -120,6 +120,7 @@
   --color-app-amber-soft: var(--a-amber-soft);
   --color-app-red: var(--a-red);
   --color-app-red-soft: var(--a-red-soft);
+  --color-app-on-red: var(--a-on-red);
   --color-app-blue: var(--a-blue);
   --color-app-blue-soft: var(--a-blue-soft);
   --shadow-pop: var(--a-shadow-pop);
@@ -201,6 +202,7 @@
   --a-amber-soft: rgb(232 168 40 / 0.14);
   --a-red: #C42E4A;
   --a-red-soft: rgb(196 46 74 / 0.09);
+  --a-on-red: #FFFFFF;
   --a-blue: #2563EB;
   --a-blue-soft: rgb(37 99 235 / 0.08);
   --a-accent-text: #07894F;
@@ -234,6 +236,7 @@
   --a-amber-soft: rgb(240 181 74 / 0.12);
   --a-red: #FF7A8F;
   --a-red-soft: rgb(255 122 143 / 0.1);
+  --a-on-red: #1A0509;  /* dark text on the light pink-red: white was unreadable */
   --a-blue: #7DB6EE;
   --a-blue-soft: rgb(125 182 238 / 0.1);
   --a-accent-text: #B9E66F;
@@ -261,6 +264,7 @@
   --a-amber-soft: rgb(240 181 74 / 0.12);
   --a-red: #FF7A8F;
   --a-red-soft: rgb(255 122 143 / 0.1);
+  --a-on-red: #1A0509;  /* dark text on the light pink-red: white was unreadable */
   --a-blue: #7DB6EE;
   --a-blue-soft: rgb(125 182 238 / 0.1);
   --a-accent-text: #B9E66F;

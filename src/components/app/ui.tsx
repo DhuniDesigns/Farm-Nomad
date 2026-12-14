@@ -10,7 +10,7 @@ const btn: Record<Variant, string> = {
   primary: "bg-app-primary text-app-on-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:opacity-90",
   secondary: "bg-app-panel text-app-text shadow-[0_0_0_1px_var(--a-line-strong),0_1px_2px_rgb(0_0_0/0.04)] hover:bg-app-hover",
   ghost: "text-app-muted hover:bg-app-hover hover:text-app-text",
-  danger: "bg-app-red text-white hover:opacity-90",
+  danger: "bg-app-red text-app-on-red hover:opacity-90",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: "sm" | "md"; kbd?: string }>(
