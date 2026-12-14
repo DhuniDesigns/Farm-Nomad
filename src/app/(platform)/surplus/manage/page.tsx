@@ -5,7 +5,7 @@ import { HandHeart, Plus } from "@phosphor-icons/react/dist/ssr";
 import { useListMyProductsQuery, useListMySurplusQuery } from "@/lib/api/farmnomad";
 import { useApp } from "@/components/app/AppState";
 import { PageHeader } from "@/components/app/PageHeader";
-import { Button, EmptyState, Pill, Skeleton, relDay } from "@/components/app/ui";
+import { Button, EmptyState, Pill, Skeleton, relDayInline } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 
 export default function SurplusManagePage() {
@@ -71,7 +71,7 @@ export default function SurplusManagePage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-medium">{s.productName}</p>
-                      <p className="text-ui-sm text-app-faint">Flagged {s.createdAt ? relDay(s.createdAt).toLowerCase() : ""}</p>
+                      <p className="text-ui-sm text-app-faint">Flagged {s.createdAt ? relDayInline(s.createdAt) : ""}</p>
                     </div>
                     <div className="hidden w-40 sm:block">
                       <div className="flex justify-between text-ui-sm">

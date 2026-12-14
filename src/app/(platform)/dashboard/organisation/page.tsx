@@ -8,7 +8,7 @@ import type { Donation } from "@/lib/types/api";
 import { PageHeader } from "@/components/app/PageHeader";
 import { ClaimDonationSheet, GiveCard, VerifyBanner, useCanClaim } from "@/components/app/give/claim";
 import { Thumb, orgTypeLabel, verificationMeta } from "@/components/app/give/meta";
-import { Pill, Skeleton, relDay } from "@/components/app/ui";
+import { Pill, Skeleton, relDayInline } from "@/components/app/ui";
 
 /** Food group home (spec §7.4 /dashboard/organisation). */
 export default function OrganisationDashboard() {
@@ -98,7 +98,7 @@ export default function OrganisationDashboard() {
                       <span className="num">{s.availableQuantity}</span> × {s.productName}
                     </p>
                     <p className="truncate text-ui-sm text-app-faint">
-                      {s.farmerName} · {s.createdAt ? relDay(s.createdAt).toLowerCase() : ""}
+                      {s.farmerName} · {s.createdAt ? relDayInline(s.createdAt) : ""}
                     </p>
                   </div>
                   <Link href="/surplus" className="text-ui-sm font-medium text-app-accent hover:underline">

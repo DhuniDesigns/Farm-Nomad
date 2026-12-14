@@ -8,7 +8,7 @@ import type { DonationStatus, Surplus } from "@/lib/types/api";
 import { PageHeader } from "@/components/app/PageHeader";
 import { Filters, Table, td, tr } from "@/components/app/admin/parts";
 import { Thumb, donationMeta } from "@/components/app/give/meta";
-import { EmptyState, Pill, Skeleton, relDay } from "@/components/app/ui";
+import { EmptyState, Pill, Skeleton, relDay, relDayInline } from "@/components/app/ui";
 
 type F = "all" | DonationStatus;
 
@@ -78,7 +78,7 @@ export default function FoodRescue() {
                       <span className="num">{s.availableQuantity}</span> × {s.productName}
                     </p>
                     <p className="truncate text-ui-sm text-app-faint">
-                      {s.farmerName} · flagged {s.createdAt ? relDay(s.createdAt).toLowerCase() : ""}
+                      {s.farmerName} · flagged {s.createdAt ? relDayInline(s.createdAt) : ""}
                     </p>
                   </div>
                   <select

@@ -7,7 +7,7 @@ import { ArrowLeft, ChatsCircle, CheckCircle, HandTap, MapTrifold, Package } fro
 import { useGetOrderQuery, useGetProductQuery } from "@/lib/api/farmnomad";
 import { DonationTag, MapsLink, Route, nextStep, useJobActions } from "@/components/app/driver/parts";
 import { ORDER_FLOW, statusMeta } from "@/components/app/orderMeta";
-import { Button, EmptyState, Pill, Skeleton, orderRef, relDay, time } from "@/components/app/ui";
+import { Button, EmptyState, Pill, Skeleton, orderRef, relDayInline, time } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 
 const STEPS: Record<string, string> = { PENDING: "Waiting for a driver", ASSIGNED: "Accepted · collect", IN_TRANSIT: "Collected · on the way", DELIVERED: "Delivered" };
@@ -56,7 +56,7 @@ export default function JobPage() {
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="num text-app-faint">
-            {orderRef(o.id)} · {relDay(o.createdAt).toLowerCase()} at {time(o.createdAt)}
+            {orderRef(o.id)} · {relDayInline(o.createdAt)} at {time(o.createdAt)}
           </p>
           <h1 className="mt-1 font-display text-[28px] font-medium tracking-[-0.03em]">{STEPS[o.status] ?? m.label}</h1>
           {step && <p className="text-app-muted">{step.hint}</p>}

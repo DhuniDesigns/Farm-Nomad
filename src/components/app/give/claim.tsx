@@ -7,7 +7,7 @@ import { CalendarBlank, Lock, MapPin, Storefront, Truck } from "@phosphor-icons/
 import { useClaimDonationMutation, useClaimSurplusMutation, useMyOrganisationQuery } from "@/lib/api/farmnomad";
 import { daysUntil, type Donation, type Surplus } from "@/lib/types/api";
 import { Sheet } from "@/components/app/Sheet";
-import { Button, relDay } from "@/components/app/ui";
+import { Button, relDayInline } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 import { Thumb, townOf } from "./meta";
 
@@ -71,7 +71,7 @@ export function GiveCard({ item, kind, onClaim, disabled }: { item: Donation | S
       </div>
       {"note" in item && item.note && <p className="mx-4 -mt-1 mb-3 rounded-lg bg-app-hover px-3 py-2 text-ui-sm text-app-muted">“{item.note}”</p>}
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-app-line px-4 py-2.5">
-        <span className="text-ui-sm text-app-faint">{item.createdAt ? `Listed ${relDay(item.createdAt).toLowerCase()}` : ""}</span>
+        <span className="text-ui-sm text-app-faint">{item.createdAt ? `Listed ${relDayInline(item.createdAt)}` : ""}</span>
         {claimed ? (
           <span className="text-ui-sm font-medium text-app-accent">Claimed by you</span>
         ) : (

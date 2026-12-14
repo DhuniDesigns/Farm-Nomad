@@ -7,7 +7,7 @@ import type { DonationStatus } from "@/lib/types/api";
 import { useApp } from "@/components/app/AppState";
 import { PageHeader } from "@/components/app/PageHeader";
 import { Thumb, donationMeta } from "@/components/app/give/meta";
-import { Button, EmptyState, Pill, Skeleton, relDay } from "@/components/app/ui";
+import { Button, EmptyState, Pill, Skeleton, relDayInline } from "@/components/app/ui";
 
 /** Farmer donations (spec §7.10 /donations/manage): what you've given, and to whom. */
 export default function DonationsManagePage() {
@@ -56,18 +56,24 @@ export default function DonationsManagePage() {
               {data.map((d) => {
                 const m = donationMeta[(d.status ?? "PENDING") as DonationStatus];
                 return (
-                  <li key={d.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-app-line px-5 py-4 last:border-0">
+                  <li key={d.id} className="flex items-start gap-x-4 sm:items-center border-b border-app-line px-5 py-4 last:border-0">
                     <Thumb src={d.coverImageUrl} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-medium">
                         <span className="num">{d.quantity}</span> × {d.productName}
                       </p>
                       <p className="truncate text-ui-sm text-app-faint">
-                        {d.organisationName ? `To ${d.organisationName}` : "Not claimed yet"} · listed {d.createdAt ? relDay(d.createdAt).toLowerCase() : ""}
+                        {d.organisationName ? `To ${d.organisationName}` : "Not claimed yet"} · listed {d.createdAt ? relDayInline(d.createdAt) : ""}
                       </p>
                       {d.note && <p className="mt-1 truncate text-ui-sm text-app-muted">“{d.note}”</p>}
+                      {/* On phones the pill sits under the text so the name keeps its width */}
+                      <span className="mt-2 flex sm:hidden">
+                        <Pill tone={m.tone}>{m.farmer}</Pill>
+                      </span>
                     </div>
-                    <Pill tone={m.tone}>{m.farmer}</Pill>
+                    <span className="hidden shrink-0 sm:flex">
+                      <Pill tone={m.tone}>{m.farmer}</Pill>
+                    </span>
                   </li>
                 );
               })}

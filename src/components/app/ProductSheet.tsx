@@ -221,7 +221,7 @@ export const input = (invalid: boolean) =>
 
 export function Field({ label, required, hint, note, error, children }: { label: string; required?: boolean; hint?: string; note?: ReactNode; error?: string; children: ReactNode }) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid content-start gap-1.5">
       <span className="font-medium">
         {label}
         {required && <span className="text-app-faint"> *</span>}

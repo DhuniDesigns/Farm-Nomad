@@ -8,7 +8,7 @@ import type { Donation, DonationStatus } from "@/lib/types/api";
 import { PageHeader } from "@/components/app/PageHeader";
 import { ClaimDonationSheet, GiveCard, VerifyBanner, useCanClaim } from "@/components/app/give/claim";
 import { Thumb, donationMeta } from "@/components/app/give/meta";
-import { EmptyState, Pill, Skeleton, relDay } from "@/components/app/ui";
+import { EmptyState, Pill, Skeleton, relDayInline } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 
 type Tab = "open" | "mine";
@@ -77,7 +77,7 @@ export default function DonationsPage() {
                       <span className="num">{d.quantity}</span> × {d.productName}
                     </p>
                     <p className="truncate text-ui-sm text-app-faint">
-                      From {d.farmerName} · {d.createdAt ? relDay(d.createdAt).toLowerCase() : ""}
+                      From {d.farmerName} · {d.createdAt ? relDayInline(d.createdAt) : ""}
                     </p>
                   </div>
                   <Pill tone={m.tone}>{m.label}</Pill>

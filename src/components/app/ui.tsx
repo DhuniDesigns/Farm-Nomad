@@ -129,5 +129,11 @@ export function relDay(iso: string) {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 
+/** relDay for mid-sentence use: "flagged yesterday", "listed 8 Dec" (month keeps its capital). */
+export const relDayInline = (iso: string) => {
+  const r = relDay(iso);
+  return /^(Today|Yesterday|Tomorrow)$/.test(r) ? r.toLowerCase() : r;
+};
+
 export const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 export const orderRef = (id: number) => `FN-${id}`;

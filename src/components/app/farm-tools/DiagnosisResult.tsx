@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { CheckCircle, FirstAid, Info, Leaf, ShieldCheck, Trash, Warning } from "@phosphor-icons/react/dist/ssr";
 import { confidencePct } from "@/lib/api/cropScan.api";
 import type { CropScan, ScanSeverity } from "@/lib/types/api";
-import { Button, Pill, Skeleton, relDay, time, type Tone } from "@/components/app/ui";
+import { Button, Pill, Skeleton, relDayInline, time, type Tone } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 
 export const severityMeta: Record<ScanSeverity, { label: string; tone: Tone; hint: string }> = {
@@ -99,7 +99,7 @@ export function DiagnosisResult({ scan, onDelete, deleting }: { scan: CropScan; 
 
       <div className="flex items-center justify-between gap-3 border-t border-app-line pt-4 text-ui-sm text-app-faint">
         <span>
-          Saved {relDay(scan.createdAt).toLowerCase()} at {time(scan.createdAt)}
+          Saved {relDayInline(scan.createdAt)} at {time(scan.createdAt)}
         </span>
         {onDelete && (
           <Button variant="ghost" size="sm" disabled={deleting} onClick={onDelete}>

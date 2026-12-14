@@ -11,7 +11,7 @@ import { useApp } from "@/components/app/AppState";
 import { CustomerOrders } from "@/components/app/shop/CustomerOrders";
 import { Sheet } from "@/components/app/Sheet";
 import { ORDER_FLOW, paymentMeta, statusMeta } from "@/components/app/orderMeta";
-import { Avatar, EmptyState, Pill, Skeleton, gbp, orderRef, relDay, time } from "@/components/app/ui";
+import { Avatar, EmptyState, Pill, Skeleton, gbp, orderRef, relDay, relDayInline, time } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 
 const GROUPS: OrderStatus[] = ["PENDING", "ASSIGNED", "IN_TRANSIT", "DELIVERED", "CANCELLED"];
@@ -119,7 +119,7 @@ function Row({ o, onOpen, active }: { o: Order; onOpen: () => void; active: bool
             <span className="text-app-faint">No driver yet</span>
           )}
         </span>
-        <span className="num w-24 shrink-0 text-right text-ui-sm text-app-faint">
+        <span className="num w-36 shrink-0 whitespace-nowrap text-right text-ui-sm text-app-faint">
           {relDay(o.createdAt)}, {time(o.createdAt)}
         </span>
       </button>
@@ -143,7 +143,7 @@ function OrderDetail({ order, onClose }: { order: Order | null; onClose: () => v
       onClose={onClose}
       width={460}
       title={o ? `${orderRef(o.id)} · ${o.productName}` : ""}
-      subtitle={o ? `Placed ${relDay(o.createdAt).toLowerCase()} at ${time(o.createdAt)}` : undefined}
+      subtitle={o ? `Placed ${relDayInline(o.createdAt)} at ${time(o.createdAt)}` : undefined}
     >
       {o && (
         <div className="grid gap-6 px-5 py-5">

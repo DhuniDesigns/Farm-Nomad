@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/app/PageHeader";
 import { OrganisationSheet } from "@/components/app/admin/EditSheets";
 import { Confirm, Filters } from "@/components/app/admin/parts";
 import { orgTypeLabel, verificationMeta } from "@/components/app/give/meta";
-import { Button, EmptyState, Pill, Skeleton, relDay } from "@/components/app/ui";
+import { Button, EmptyState, Pill, Skeleton, relDayInline } from "@/components/app/ui";
 
 type F = "PENDING" | "VERIFIED" | "UNVERIFIED";
 
@@ -68,7 +68,7 @@ export default function Verifications() {
                     <div className="min-w-0">
                       <p className="font-display text-[18px] font-medium tracking-[-0.02em]">{o.name}</p>
                       <p className="text-ui-sm text-app-muted">
-                        {orgTypeLabel[o.type]} · applied {o.createdAt ? relDay(o.createdAt).toLowerCase() : ""}
+                        {orgTypeLabel[o.type]} · applied {o.createdAt ? relDayInline(o.createdAt) : ""}
                       </p>
                     </div>
                     <Pill tone={v.tone}>{o.verificationLevel === "PENDING" ? "Waiting for review" : o.verificationLevel === "VERIFIED" ? "Verified" : "Turned down"}</Pill>

@@ -7,7 +7,7 @@ import { ArrowClockwise, ArrowLeft, ChatsCircle, MapPin, Receipt } from "@phosph
 import { useGetOrderQuery, useGetProductQuery, useMeQuery } from "@/lib/api/farmnomad";
 import { ORDER_FLOW, paymentMeta, statusMeta } from "@/components/app/orderMeta";
 import { useCart } from "@/components/app/shop/useCart";
-import { Avatar, Button, EmptyState, Pill, Skeleton, gbp, orderRef, relDay, time } from "@/components/app/ui";
+import { Avatar, Button, EmptyState, Pill, Skeleton, gbp, orderRef, relDayInline, time } from "@/components/app/ui";
 import { cn } from "@/lib/cn";
 
 const copy: Record<string, string> = {
@@ -49,7 +49,7 @@ export default function OrderDetailPage() {
 
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="num text-app-faint">{orderRef(o.id)} · placed {relDay(o.createdAt).toLowerCase()} at {time(o.createdAt)}</p>
+          <p className="num text-app-faint">{orderRef(o.id)} · placed {relDayInline(o.createdAt)} at {time(o.createdAt)}</p>
           <h1 className="mt-1 font-display text-[28px] font-medium tracking-[-0.03em]">{m.label}</h1>
           <p className="text-app-muted">{copy[o.status]}</p>
         </div>
